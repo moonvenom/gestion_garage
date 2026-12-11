@@ -79,6 +79,9 @@ $adminController = new AdminController();
 Flight::route('GET /', [$pageController, 'accueil']);
 Flight::route('GET /historique', [$pageController, 'historique']);
 Flight::route('GET /panier', [$pageController, 'panier']);
+Flight::route('POST /panier/ajouter', [$pageController, 'ajouterAuPanier']);
+Flight::route('POST /panier/quantite', [$pageController, 'modifierQuantite']);
+Flight::route('POST /panier/supprimer', [$pageController, 'supprimerDuPanier']);
 Flight::route('GET /contact', [$pageController, 'contact']);
 Flight::route('GET /profil', [$pageController, 'profil']);
 

@@ -6,6 +6,7 @@ use App\Support\Auth;
 $bodyClass = 'page-staff';
 $css = '/assets/css/app.css';
 require __DIR__ . '/../partials/head.php';
+require __DIR__ . '/../partials/flash.php';
 ?>
 <div class="staff">
     <?php require __DIR__ . '/../partials/sidebar.php'; ?>

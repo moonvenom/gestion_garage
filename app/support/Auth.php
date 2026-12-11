@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use App\Models\Panier;
 use Flight;
 
 /**
@@ -64,7 +65,6 @@ final class Auth
             'role_id' => (int) $utilisateur['role_id'],
         ];
         $_SESSION['_csrf'] = bin2hex(random_bytes(32));
-        $_SESSION['cart_count'] = (int) ($_SESSION['cart_count'] ?? 0);
     }
 
     public static function logout(): void
@@ -152,11 +152,10 @@ final class Auth
 
     public static function cartCount(): int
     {
-        return max(0, (int) ($_SESSION['cart_count'] ?? 0));
-    }
+        if (!self::isLoggedIn()) {
+            return 0;
+        }
 
-    public static function setCartCount(int $count): void
-    {
-        $_SESSION['cart_count'] = max(0, $count);
+        return Panier::count((int) (self::user()['id'] ?? 0));
     }
 }

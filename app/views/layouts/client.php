@@ -3,6 +3,7 @@ $bodyClass = 'page-client';
 $css = '/assets/css/app.css';
 require __DIR__ . '/../partials/head.php';
 require __DIR__ . '/../partials/header.php';
+require __DIR__ . '/../partials/flash.php';
 
 if (!empty($breadcrumbs)) {
     require __DIR__ . '/../partials/breadcrumb.php';
