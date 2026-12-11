@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profil – Mada Piece</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="entete"></div>
+<main>
+<h1 class="titre-page">Mon profil</h1><div class="profil"><input class="champ" id="e" disabled aria-label="Email"><input class="champ" id="p" disabled aria-label="Prénom"><a class="btn-rouge" href="historique.html">Mes commandes</a><button class="btn-contour" id="out">Se déconnecter</button></div>
+</main>
+<script src="js/app.js"></script>
+<script>exigerSession();entete('');
+
+const s=session();$('#e').value=s.email;$('#p').value=s.prenom;$('#out').onclick=deconnexion;
+</script></body></html>

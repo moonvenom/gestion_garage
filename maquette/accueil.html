@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accueil – Mada Piece</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="entete"></div>
+<main>
+<form class="recherche" role="search" onsubmit="return false"><label><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher un produit"><span id="loupe"></span></label>
+<button type="button" class="btn-filtre" id="bf" aria-label="Filtres" aria-expanded="false"></button></form>
+<div class="filtres" id="filtres"><label>Disponibilité<select id="f-stock"><option value="">Tous</option><option value="1">En stock</option><option value="0">Epuisé</option></select></label>
+<label>Trier par<select id="f-tri"><option value="">Par défaut</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></label>
+<button type="button" class="reset" id="rz">Réinitialiser</button></div>
+<section class="grille" id="grille" aria-live="polite"></section>
+</main>
+<script src="js/app.js"></script>
+<script>exigerSession();entete('accueil');
+
+$('#loupe').innerHTML=SVG.loupe;$('#bf').innerHTML=SVG.filtre;
+function rendre(){
+  const q=$('#q').value.trim().toLowerCase(),s=$('#f-stock').value,t=$('#f-tri').value;
+  let l=PRODUITS.filter(p=>p.nom.toLowerCase().includes(q)&&(s===''||p.stock===(s==='1')));
+  if(t)l.sort((a,b)=>t==='asc'?a.prix-b.prix:b.prix-a.prix);
+  $('#grille').innerHTML=l.length?l.map(carteHTML).join(''):'<p class="vide">Aucun produit ne correspond à votre recherche.</p>';
+}
+['input','change'].forEach(e=>document.addEventListener(e,ev=>{if(ev.target.closest('.recherche,.filtres'))rendre()}));
+$('#bf').onclick=()=>{const o=$('#filtres').classList.toggle('ouvert');$('#bf').setAttribute('aria-expanded',o)};
+$('#rz').onclick=()=>{$('#f-stock').value='';$('#f-tri').value='';$('#q').value='';rendre()};
+$('#grille').onclick=e=>{const b=e.target.closest('[data-id]');if(b)ajouter(+b.dataset.id)};
+rendre();
+</script></body></html>

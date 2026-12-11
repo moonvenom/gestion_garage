@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panier – Mada Piece</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="entete"></div>
+<main>
+<h1 class="titre-page">Mon panier</h1><div class="liste" id="liste"></div><div class="total" id="total"></div>
+</main>
+<script src="js/app.js"></script>
+<script>exigerSession();entete('');
+
+function rendre(){
+  const p=panier(),L=$('#liste');
+  if(!p.length){L.innerHTML='<p class="vide" style="padding:40px 0">Votre panier est vide. <a href="accueil.html">Voir les produits</a></p>';$('#total').innerHTML='';majBadge();return;}
+  let tot=0;
+  L.innerHTML=p.map(l=>{const x=PRODUITS.find(y=>y.id===l.id);tot+=x.prix*l.qte;
+    return '<div class="ligne"><img src="'+x.img+'" alt=""><div><h3>'+x.nom+'</h3><span class="prix">'+ar(x.prix)+'</span><div class="qte"><button data-a="-" data-id="'+x.id+'" aria-label="Diminuer">−</button><strong>'+l.qte+'</strong><button data-a="+" data-id="'+x.id+'" aria-label="Augmenter">+</button></div></div><div class="droite"><strong>'+ar(x.prix*l.qte)+'</strong><button class="suppr" data-a="x" data-id="'+x.id+'">Retirer</button></div></div>'}).join('');
+  $('#total').innerHTML='<span>Total : '+ar(tot)+'</span><button class="btn-rouge" id="cmd">Passer la commande</button>';
+  majBadge();
+}
+$('#liste').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=+b.dataset.id;let p=panier();const l=p.find(x=>x.id===id);
+  if(b.dataset.a==='+')l.qte++;if(b.dataset.a==='-')l.qte--;if(b.dataset.a==='x'||l.qte<1)p=p.filter(x=>x.id!==id);ecrire('mp_panier',p);rendre()};
+$('#total').onclick=e=>{if(!e.target.closest('#cmd'))return;const p=panier(),h=lire('mp_commandes',[]);
+  const lignes=p.map(l=>({...PRODUITS.find(x=>x.id===l.id),qte:l.qte}));
+  h.unshift({n:Date.now()%100000,date:new Date().toISOString(),lignes,total:lignes.reduce((s,l)=>s+l.prix*l.qte,0)});
+  ecrire('mp_commandes',h);ecrire('mp_panier',[]);location.href='historique.html'};
+rendre();
+</script></body></html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact – Mada Piece</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="entete"></div>
+<main>
+<h1 class="titre-page">Contact</h1><div class="duo"><form class="formu" id="f" novalidate>
+<input class="champ" id="nom" placeholder="Nom" aria-label="Nom" required><input class="champ" id="mail" type="email" placeholder="Email" aria-label="Email" required>
+<textarea class="champ" id="msg" placeholder="Votre message" aria-label="Votre message" required></textarea>
+<button class="btn-rouge" type="submit">Envoyer</button><p class="msg" id="m" role="status"></p></form>
+<div class="infos"><div><h2>Magasin</h2><p>Mada Piece<br>Antananarivo, Madagascar</p></div><div><h2>Horaires</h2><p>Lundi – Samedi : 8h – 18h</p></div><div><h2>Téléphone</h2><p>+261 00 00 000 00</p></div></div></div>
+</main>
+<script src="js/app.js"></script>
+<script>exigerSession();entete('contact');
+
+$('#f').onsubmit=e=>{e.preventDefault();const m=$('#m'),ok=['nom','mail','msg'].every(i=>$('#'+i).value.trim());
+  ['nom','mail','msg'].forEach(i=>$('#'+i).classList.toggle('err',!$('#'+i).value.trim()));
+  m.className='msg'+(ok?' ok':'');m.textContent=ok?'Message envoyé. Nous vous répondons rapidement.':'Merci de remplir tous les champs.';if(ok)e.target.reset()};
+</script></body></html>
