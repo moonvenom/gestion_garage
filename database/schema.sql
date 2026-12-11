@@ -84,7 +84,8 @@ CREATE TABLE compatibilite (
 CREATE TABLE lieu (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(255) NOT NULL,
-    distance REAL NOT NULL CHECK(distance >= 0)
+    distance REAL NOT NULL CHECK(distance >= 0),
+    frais REAL NOT NULL DEFAULT 0 CHECK(frais >= 0)
 );
 
 -- =====================================

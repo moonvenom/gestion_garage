@@ -132,6 +132,21 @@ final class Panier
         $delete->execute([':panier' => $panierId, ':piece' => $pieceId]);
     }
 
+    public static function clear(int $userId): void
+    {
+        $panierId = self::panierId($userId);
+
+        if ($panierId === null) {
+            return;
+        }
+
+        $pdo = Database::get();
+        $pdo->prepare('DELETE FROM ligne_panier WHERE panier_id = :panier')
+            ->execute([':panier' => $panierId]);
+        $pdo->prepare('DELETE FROM panier WHERE id = :panier')
+            ->execute([':panier' => $panierId]);
+    }
+
     /**
      * @return array<int, array<string, mixed>>
      */

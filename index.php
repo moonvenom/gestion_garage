@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Controllers\AdminController;
 use App\Controllers\AuthController;
+use App\Controllers\CommandeController;
 use App\Controllers\GestionController;
 use App\Controllers\PageController;
 
@@ -50,6 +51,26 @@ function e(?string $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function date_fr(?string $value, bool $withTime = false): string
+{
+    if ($value === null || $value === '') {
+        return '—';
+    }
+
+    $timestamp = strtotime($value);
+
+    if ($timestamp === false) {
+        return $value;
+    }
+
+    return date($withTime ? 'd/m/Y à H:i' : 'd/m/Y', $timestamp);
+}
+
+function ariary(float $amount): string
+{
+    return number_format($amount, 0, ',', ' ') . ' Ar';
+}
+
 Flight::set('flight.views.path', __DIR__ . '/app/views');
 Flight::set('flight.views.restrict_to_path', true);
 
@@ -73,11 +94,16 @@ Flight::map('error', static function (Throwable $exception): void {
 
 $authController = new AuthController();
 $pageController = new PageController();
+$commandeController = new CommandeController();
 $gestionController = new GestionController();
 $adminController = new AdminController();
 
 Flight::route('GET /', [$pageController, 'accueil']);
-Flight::route('GET /historique', [$pageController, 'historique']);
+Flight::route('GET /historique', [$commandeController, 'historique']);
+Flight::route('GET /historique/commande/@id', [$commandeController, 'detail']);
+Flight::route('POST /historique/commande/@id/annuler', [$commandeController, 'cancel']);
+Flight::route('GET /commande', [$commandeController, 'showCheckout']);
+Flight::route('POST /commande', [$commandeController, 'store']);
 Flight::route('GET /panier', [$pageController, 'panier']);
 Flight::route('POST /panier/ajouter', [$pageController, 'ajouterAuPanier']);
 Flight::route('POST /panier/quantite', [$pageController, 'modifierQuantite']);

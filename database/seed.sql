@@ -55,12 +55,12 @@ INSERT INTO modele (id, name, marque_id) VALUES
 -- LIEUX DE LIVRAISON
 -- =====================================
 
-INSERT INTO lieu (id, name, distance) VALUES
-(1, 'Antananarivo Centre', 0),
-(2, 'Antananarivo Nord', 12),
-(3, 'Antananarivo Sud', 18),
-(4, 'Antsirabe', 170),
-(5, 'Toamasina', 350);
+INSERT INTO lieu (id, name, distance, frais) VALUES
+(1, 'Antananarivo Centre', 0, 5000),
+(2, 'Antananarivo Nord', 12, 7000),
+(3, 'Antananarivo Sud', 18, 8000),
+(4, 'Antsirabe', 170, 20000),
+(5, 'Toamasina', 350, 35000);
 
 -- =====================================
 -- COMPTES DE DEMONSTRATION
@@ -571,20 +571,35 @@ INSERT INTO compatibilite (piece_id, modele_id) VALUES
 -- =====================================
 
 INSERT INTO commande (id, user_id, lieu_id, date_commande, status, total) VALUES
-(1, 1, 2, DATETIME('now'), 'en attente', 1945000);
+(1, 1, 2, DATETIME('now'), 'en attente', 1952000),
+(2, 1, 1, DATETIME('now', '-20 days'), 'livrée', 160000),
+(3, 4, 3, DATETIME('now', '-5 days'), 'en préparation', 732000);
 
 INSERT INTO ligne_commande (id, commande_id, piece_id, quantity, prix_unitaire) VALUES
 (1, 1, 1, 2, 850000),
-(2, 1, 4, 1, 245000);
+(2, 1, 4, 1, 245000),
+(3, 2, 7, 2, 45000),
+(4, 2, 8, 1, 65000),
+(5, 3, 2, 1, 620000),
+(6, 3, 26, 2, 52000);
 
 INSERT INTO livraison (id, commande_id, date_livraison, frais, status) VALUES
-(1, 1, DATE('now', '+14 days'), 12000, 'en attente');
+(1, 1, DATE('now', '+2 days'), 7000, 'en attente'),
+(2, 2, DATE('now', '-12 days'), 5000, 'livrée'),
+(3, 3, DATE('now', '+3 days'), 8000, 'en attente');
 
 INSERT INTO paiement (id, commande_id, date_paiement, montant, status) VALUES
-(1, 1, NULL, 1957000, 'non payé');
+(1, 1, NULL, 1952000, 'non payé'),
+(2, 2, DATETIME('now', '-20 days'), 160000, 'payé'),
+(3, 3, NULL, 732000, 'non payé');
 
 INSERT INTO facture (id, commande_id, date_facture, montant_total) VALUES
-(1, 1, DATETIME('now'), 1957000);
+(1, 1, DATETIME('now'), 1952000),
+(2, 2, DATETIME('now', '-20 days'), 160000),
+(3, 3, DATETIME('now', '-5 days'), 732000);
 
 INSERT INTO historique (id, user_id, commande_id, action, date_action) VALUES
-(1, 1, 1, 'Commande créée', DATETIME('now'));
+(1, 1, 1, 'Commande créée', DATETIME('now')),
+(2, 1, 2, 'Commande créée', DATETIME('now', '-20 days')),
+(3, 1, 2, 'Statut de la commande : livrée', DATETIME('now', '-12 days')),
+(4, 4, 3, 'Commande créée', DATETIME('now', '-5 days'));

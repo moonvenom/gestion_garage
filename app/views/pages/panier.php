@@ -103,8 +103,8 @@ foreach ($items as $item) {
                 <strong><?= e(number_format($total, 0, ',', ' ')) ?> Ar</strong>
             </div>
 
-            <button class="btn-rouge" type="button" disabled>Passer la commande</button>
-            <p class="panier__note">Le passage de commande sera disponible prochainement.</p>
+            <a class="btn-rouge" href="/commande">Passer la commande</a>
+            <p class="panier__note">Paiement à la livraison. Les frais de livraison sont ajoutés à l'étape suivante.</p>
         </aside>
     </div>
 <?php endif; ?>

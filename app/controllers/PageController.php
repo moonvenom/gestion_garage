@@ -30,21 +30,6 @@ final class PageController
         ]);
     }
 
-    public function historique(): void
-    {
-        $this->requireClient();
-
-        View::page('pages/historique', [
-            'title' => 'Historique - MADA PIECE',
-            'active' => 'historique',
-            'utilisateur' => Auth::user(),
-            'breadcrumbs' => [
-                ['label' => 'Accueil', 'url' => '/'],
-                ['label' => 'Historique'],
-            ],
-        ]);
-    }
-
     public function panier(): void
     {
         $this->requireClient();
