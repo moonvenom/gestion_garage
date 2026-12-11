@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Créer un compte – Mada Piece</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="auth">
+  <div class="auth__photo" role="img" aria-label="Mada Piece – magasin de jantes et pièces auto"></div>
+  <form class="auth__form" id="f" novalidate>
+    <input class="champ" id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+    <input class="champ" id="prenom" placeholder="Prenom" aria-label="Prénom" autocomplete="given-name" required>
+    <input class="champ" id="mdp" type="password" placeholder="Mots de passe" aria-label="Mot de passe" autocomplete="new-password" required>
+    <input class="champ" id="mdp2" type="password" placeholder="Confirmer le mots de passe" aria-label="Confirmer le mot de passe" autocomplete="new-password" required>
+    <p class="msg" id="m" role="alert"></p>
+    <button class="btn-rouge" type="submit" style="margin-top:0">creer le compte</button>
+    <a class="lien" href="index.html">retoure</a>
+  </form>
+</div>
+<script src="js/app.js"></script>
+<script>
+$('#f').onsubmit=e=>{
+  e.preventDefault();
+  const email=$('#email').value.trim().toLowerCase(),prenom=$('#prenom').value.trim(),mdp=$('#mdp').value,m=$('#m');
+  ['email','prenom','mdp','mdp2'].forEach(i=>$('#'+i).classList.remove('err'));
+  const erreur=(i,t)=>{$('#'+i).classList.add('err');m.textContent=t;};
+  if(!/^\S+@\S+\.\S+$/.test(email))return erreur('email','Email invalide.');
+  if(!prenom)return erreur('prenom','Entrez votre prénom.');
+  if(mdp.length<6)return erreur('mdp','6 caractères minimum.');
+  if(mdp!==$('#mdp2').value)return erreur('mdp2','Les mots de passe ne correspondent pas.');
+  const l=users();
+  if(l.some(u=>u.email===email))return erreur('email','Un compte existe déjà avec cet email.');
+  l.push({email,prenom,mdp});ecrire('mp_users',l);
+  ecrire('mp_session',{email,prenom});location.href='accueil.html';
+};
+</script>
+</body></html>

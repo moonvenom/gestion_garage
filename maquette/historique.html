@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historique – Mada Piece</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="entete"></div>
+<main>
+<h1 class="titre-page">Historique des commandes</h1><div class="liste" id="liste"></div>
+</main>
+<script src="js/app.js"></script>
+<script>exigerSession();entete('historique');
+
+const h=lire('mp_commandes',[]);
+$('#liste').innerHTML=h.length?h.map(c=>'<article class="commande"><header><span>Commande n°'+c.n+'</span><span>'+new Date(c.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+'</span><span class="statut">En préparation</span></header><ul>'+c.lignes.map(l=>'<li>'+l.qte+' × '+l.nom+' – '+ar(l.prix*l.qte)+'</li>').join('')+'</ul><p style="margin-top:12px;font-weight:700">Total : '+ar(c.total)+'</p></article>').join(''):'<p class="vide" style="padding:40px 0;text-align:left">Vous n’avez pas encore passé de commande. <a href="accueil.html">Voir les produits</a></p>';
+</script></body></html>

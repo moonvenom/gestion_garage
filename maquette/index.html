@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connexion – Mada Piece</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="auth">
+  <div class="auth__photo" role="img" aria-label="Mada Piece – magasin de jantes et pièces auto"></div>
+  <form class="auth__form" id="f" novalidate>
+    <h1>Bienvenue</h1>
+    <input class="champ" id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+    <input class="champ" id="mdp" type="password" placeholder="Mots de passe" aria-label="Mot de passe" autocomplete="current-password" required>
+    <p class="msg" id="m" role="alert"></p>
+    <button class="btn-rouge" type="submit">se connecter</button>
+    <a class="lien" href="inscription.html">Creer un compte</a>
+  </form>
+</div>
+<script src="js/app.js"></script>
+<script>
+if(session()) location.replace('accueil.html');
+$('#f').onsubmit=e=>{
+  e.preventDefault();
+  const u=users().find(x=>x.email===$('#email').value.trim().toLowerCase()&&x.mdp===$('#mdp').value);
+  if(!u){$('#m').textContent='Email ou mot de passe incorrect.';return;}
+  ecrire('mp_session',{email:u.email,prenom:u.prenom});location.href='accueil.html';
+};
+</script>
+</body></html>

@@ -1,0 +1,409 @@
+:root {
+    --background: #ffffff;
+    --text: #111111;
+    --muted: #6f6f6f;
+    --input-background: #e8e8e8;
+    --input-background-focus: #efefef;
+    --placeholder: #7c7c7c;
+    --primary: #5c0000;
+    --primary-hover: #7a0a0a;
+    --danger: #a4161a;
+    --danger-background: #fdecec;
+    --danger-border: #f3c6c6;
+    --success: #1b6b3a;
+    --success-background: #eaf6ee;
+    --success-border: #c4e5cf;
+    --pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Montserrat", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body.page-auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 64px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =====================================
+   Pages de connexion et d'inscription
+   ===================================== */
+
+.auth {
+    width: 100%;
+    max-width: 1380px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(48px, 7vw, 108px);
+}
+
+.auth__hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 56px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1a1a1a;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("/assets/img/magasin.jpg");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+}
+
+.auth__logo {
+    position: relative;
+    color: #ffffff;
+    font-family: "Syne", "Montserrat", sans-serif;
+    font-size: clamp(30px, 4.1vw, 54px);
+    font-weight: 800;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    text-shadow: 0 6px 28px rgba(0, 0, 0, 0.5);
+    user-select: none;
+}
+
+.auth__panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 16px 8px;
+}
+
+.auth__title {
+    margin: 0 0 54px;
+    text-align: center;
+    font-family: "Syne", "Montserrat", sans-serif;
+    font-size: clamp(34px, 3.6vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.auth__form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.auth__form .btn {
+    margin-top: 20px;
+}
+
+.auth__link {
+    align-self: flex-end;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: clamp(14px, 1.05vw, 16px);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth__link:hover {
+    color: var(--text);
+}
+
+/* =====================================
+   Champs
+   ===================================== */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field__input {
+    width: 100%;
+    height: clamp(64px, 6vw, 88px);
+    padding: 0 clamp(24px, 3vw, 42px);
+    border: 1px solid transparent;
+    border-radius: var(--pill);
+    background: var(--input-background);
+    color: var(--text);
+    font-family: inherit;
+    font-size: clamp(16px, 1.25vw, 19px);
+    outline: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field__input::placeholder {
+    color: var(--placeholder);
+    opacity: 1;
+}
+
+.field__input:hover {
+    background: var(--input-background-focus);
+}
+
+.field__input:focus {
+    border-color: rgba(107, 0, 0, 0.45);
+    background: var(--input-background-focus);
+    box-shadow: 0 0 0 4px rgba(107, 0, 0, 0.1);
+}
+
+.field__input--invalid {
+    border-color: var(--danger);
+}
+
+.field__input--invalid:focus {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 4px rgba(164, 22, 26, 0.12);
+}
+
+.field__error {
+    margin: 0 0 0 26px;
+    color: var(--danger);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* =====================================
+   Boutons
+   ===================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: clamp(64px, 6vw, 88px);
+    padding: 0 32px;
+    border: 0;
+    border-radius: var(--pill);
+    background: var(--primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: clamp(16px, 1.3vw, 19px);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(107, 0, 0, 0.35);
+    outline-offset: 3px;
+}
+
+.btn--small {
+    width: auto;
+    height: 56px;
+    padding: 0 36px;
+    font-size: 16px;
+}
+
+/* =====================================
+   Messages
+   ===================================== */
+
+.alert {
+    padding: 14px 22px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.alert--error {
+    background: var(--danger-background);
+    border-color: var(--danger-border);
+    color: #8a1111;
+}
+
+.alert--success {
+    background: var(--success-background);
+    border-color: var(--success-border);
+    color: var(--success);
+}
+
+.alert--info {
+    background: #eef3fb;
+    border-color: #cdddf3;
+    color: #1f4c85;
+}
+
+/* =====================================
+   Accueil et pages d'erreur
+   ===================================== */
+
+body.page-home {
+    display: flex;
+    flex-direction: column;
+}
+
+.home__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px clamp(24px, 6vw, 80px);
+}
+
+.home__brand {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+}
+
+.home__main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.home__card {
+    width: min(560px, 100%);
+    padding: clamp(32px, 5vw, 56px);
+    border-radius: 36px;
+    background: #f4f1f1;
+    text-align: center;
+}
+
+.home__card h1 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+}
+
+.home__card p {
+    margin: 0 0 32px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.home__card p:last-child {
+    margin-bottom: 0;
+}
+
+.home__card strong {
+    color: var(--text);
+}
+
+.home__logout {
+    display: flex;
+    justify-content: center;
+}
+
+.error-code {
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: clamp(48px, 8vw, 72px);
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* =====================================
+   Adaptations mobile
+   ===================================== */
+
+@media (max-width: 960px) {
+    body.page-auth {
+        padding: 28px 24px;
+    }
+
+    .auth {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        gap: 32px;
+    }
+
+    .auth__hero {
+        aspect-ratio: 16 / 10;
+        border-radius: 36px;
+    }
+
+    .auth__logo {
+        font-size: clamp(28px, 7vw, 42px);
+    }
+
+    .auth__title {
+        margin: 8px 0 28px;
+    }
+
+    .auth__form {
+        gap: 20px;
+    }
+
+    .field__input,
+    .btn {
+        height: 62px;
+    }
+}
+
+@media (max-width: 480px) {
+    body.page-auth {
+        padding: 16px 16px 28px;
+    }
+
+    .auth__hero {
+        aspect-ratio: 4 / 3;
+        border-radius: 28px;
+    }
+
+    .auth__panel {
+        padding: 0;
+    }
+
+    .field__input,
+    .btn {
+        height: 58px;
+        font-size: 16px;
+    }
+
+    .field__error {
+        margin-left: 20px;
+    }
+
+    .alert {
+        font-size: 13px;
+    }
+}
